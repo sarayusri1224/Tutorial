@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guess The Number</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 320px;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            color: #333;
+        }
+
+        input {
+            width: 80%;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            outline: none;
+            margin-top: 15px;
+            background: #ffffffcc;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border-radius: 10px;
+            border: none;
+            background: #a6c1ee;
+            color: white;
+            cursor: pointer;
+        }
+
+        .secondary {
+            background: #fbc2eb;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-weight: 500;
+            min-height: 20px;
+        }
+
+        .info-box {
+            margin-top: 15px;
+            display: flex;
+            justify-content: space-around;
+            font-size: 14px;
+        }
+
+        .timer {
+            font-weight: bold;
+            color: #ff6b81;
+        }
+
+        /* Popup */
+        .popup {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .popup-content {
+            background: #fff;
+            padding: 25px;
+            border-radius: 15px;
+            text-align: center;
+            animation: pop 0.4s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>🎯 Guess Game</h2>
+    <p>Guess between 1–100 before time runs out</p>
+
+    <input type="number" id="guess" placeholder="Enter number">
+
+    <br>
+    <button onclick="checkGuess()">Guess</button>
+    <button class="secondary" onclick="restartGame()">Restart</button>
+
+    <div class="message" id="message"></div>
+
+    <div class="info-box">
+        <div>Score: <span id="score">100</span></div>
+        <div>Attempts: <span id="attempts">0</span></div>
+        <div class="timer">⏱ <span id="time">2:00</span></div>
+    </div>
+</div>
+
+<!-- Popup -->
+<div id="winPopup" class="popup">
+    <div class="popup-content">
+        <h2>🎉 You Won!</h2>
+        <p id="finalScore"></p>
+        <button onclick="closePopup()">Close</button>
+    </div>
+</div>
+
+<script>
+    let randomNumber = Math.floor(Math.random() * 100) + 1;
+    let score = 100;
+    let attempts = 0;
+    let timeLeft = 120;
+    let timer;
+
+    function formatTime(seconds) {
+        let min = Math.floor(seconds / 60);
+        let sec = seconds % 60;
+        return `${min}:${sec < 10 ? "0" + sec : sec}`;
+    }
+
+    function startTimer() {
+        clearInterval(timer);
+        document.getElementById("time").innerText = formatTime(timeLeft);
+
+        timer = setInterval(() => {
+            timeLeft--;
+            document.getElementById("time").innerText = formatTime(timeLeft);
+
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                document.getElementById("message").innerHTML =
+                    "⏰ Time's up! Number was " + randomNumber;
+            }
+        }, 1000);
+    }
+
+    startTimer();
+
+    function checkGuess() {
+        if (timeLeft <= 0) return;
+
+        let guess = Number(document.getElementById("guess").value);
+        let message = document.getElementById("message");
+
+        if (!guess) {
+            message.innerHTML = "⚠️ Enter a number!";
+            return;
+        }
+
+        attempts++;
+        document.getElementById("attempts").innerText = attempts;
+
+        if (guess === randomNumber) {
+            clearInterval(timer);
+
+            document.getElementById("finalScore").innerText =
+                "Score: " + score + " | Attempts: " + attempts;
+
+            document.getElementById("winPopup").style.display = "flex";
+
+            setTimeout(() => {
+                closePopup();
+            }, 30000);
+
+        } else if (guess > randomNumber) {
+            message.innerHTML = "📉 Too high!";
+            score -= 10;
+        } else {
+            message.innerHTML = "📈 Too low!";
+            score -= 10;
+        }
+
+        if (score <= 0) {
+            message.innerHTML = "💀 Game Over! Number was " + randomNumber;
+            score = 0;
+            clearInterval(timer);
+        }
+
+        document.getElementById("score").innerText = score;
+    }
+
+    function closePopup() {
+        document.getElementById("winPopup").style.display = "none";
+    }
+
+    function restartGame() {
+        randomNumber = Math.floor(Math.random() * 100) + 1;
+        score = 100;
+        attempts = 0;
+        timeLeft = 120;
+
+        document.getElementById("score").innerText = score;
+        document.getElementById("attempts").innerText = attempts;
+        document.getElementById("time").innerText = formatTime(timeLeft);
+        document.getElementById("message").innerHTML = "";
+        document.getElementById("guess").value = "";
+
+        closePopup();
+        startTimer();
+    }
+</script>
+
+</body>
+</html>

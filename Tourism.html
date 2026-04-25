@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Tourism Website</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+    }
+
+    .card img {
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .section-title {
+      margin: 40px 0 20px;
+      text-align: center;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 220px;
+      height: 100vh;
+      background-color: #212529;
+      padding-top: 70px;
+      z-index: 1000;
+    }
+
+    .sidebar button {
+      width: 100%;
+      background: none;
+      border: none;
+      color: white;
+      padding: 12px 20px;
+      text-align: left;
+    }
+
+    .sidebar button:hover {
+      background-color: #343a40;
+    }
+
+    /* Main content */
+    .main-content {
+      margin-left: 220px;
+      margin-top: 70px;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-info fixed-top">
+  <div class="container">
+    <a class="navbar-brand" href="#">TravelNow</a>
+  </div>
+</nav>
+
+<!-- Sidebar -->
+<div class="sidebar">
+  <h6 class="text-center text-white">Places</h6>
+  <button onclick="showImages('kerala')">Kerala</button>
+  <button onclick="showImages('goa')">Goa</button>
+  <button onclick="showImages('manali')">Manali</button>
+</div>
+
+<!-- MAIN CONTENT START -->
+<div class="main-content">
+
+  <!-- Carousel -->
+  <div id="tourCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="3000">
+
+    <div class="carousel-indicators">
+      <button type="button" data-bs-target="#tourCarousel" data-bs-slide-to="0" class="active"></button>
+      <button type="button" data-bs-target="#tourCarousel" data-bs-slide-to="1"></button>
+      <button type="button" data-bs-target="#tourCarousel" data-bs-slide-to="2"></button>
+    </div>
+
+    <div class="carousel-inner">
+      <div class="carousel-item active">
+        <img src="https://www.holidify.com/images/bgImages/INDIA.jpg" class="d-block w-100">
+        <div class="carousel-caption">
+          <h3>TAJ MAHAL</h3>
+          <p>Iconic wonder of India</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="https://www.holidify.com/images/bgImages/MUNNAR.jpg" class="d-block w-100">
+        <div class="carousel-caption">
+          <h3>MUNNAR</h3>
+          <p>Beautiful hill station</p>
+        </div>
+      </div>
+
+      <div class="carousel-item">
+        <img src="https://www.holidify.com/images/bgImages/ALLEPPEY.jpg" class="d-block w-100">
+        <div class="carousel-caption">
+          <h3>KERALA</h3>
+          <p>Backwaters and nature</p>
+        </div>
+      </div>
+    </div>
+
+    <button class="carousel-control-prev" type="button" data-bs-target="#tourCarousel" data-bs-slide="prev">
+      <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" type="button" data-bs-target="#tourCarousel" data-bs-slide="next">
+      <span class="carousel-control-next-icon"></span>
+    </button>
+
+  </div>
+
+  <!-- Gallery -->
+  <div class="container mt-4">
+    <h2 class="section-title">Gallery</h2>
+    <div id="gallery" class="gallery"></div>
+  </div>
+
+  <!-- Top Destinations -->
+  <div class="container">
+    <h2 class="section-title">Top Destinations</h2>
+
+    <div class="row">
+      
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://images.travelxp.com/images/india/goa/Less_Crowded_and_Hidden_Beaches_in_Goa.png?tr=w-1920,q-85,f-auto" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Goa</h5>
+            <p>Enjoy beaches, nightlife, and water sports.</p>
+            <select class="form-select">
+              <option selected>Cost per person</option>
+              <option>₹5000 for 1 DAY</option>
+              <option>₹8000 for 3 DAYS</option>
+              <option>₹12000 for 5 DAYS</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://hblimg.mmtcdn.com/content/hubble/img/manali/mmt/activities/t_trp/m_Rohtang%20Pass_2_l_544_817.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Manali</h5>
+            <p>Snow mountains and adventure activities.</p>
+            <select class="form-select">
+              <option selected>Cost per person</option>
+              <option>₹7000 for 1 DAY</option>
+              <option>₹10000 for 3 DAYS</option>
+              <option>₹15000 for 5 DAYS</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-4">
+        <div class="card">
+          <img src="https://static2.tripoto.com/media/filter/nl/img/2561311/TripDocument/1725176777_1725176775268.jpg" class="card-img-top">
+          <div class="card-body">
+            <h5 class="card-title">Kerala</h5>
+            <p>Backwaters, houseboats, and greenery.</p>
+            <select class="form-select">
+              <option selected>Cost per person</option>
+              <option>₹6000 for 3 DAYS</option>
+              <option>₹9000 for 5 DAYS</option>
+              <option>₹13000 for 7 DAYS</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- About -->
+  <div class="container">
+    <h2 class="section-title">About Our Tours</h2>
+    <p class="text-center">
+      We provide the best travel experiences with affordable pricing.
+    </p>
+  </div>
+
+  <!-- Packages -->
+  <div class="container">
+    <h2 class="section-title">Available Packages</h2>
+
+    <div class="row text-center">
+      <div class="col-md-3 bg-light p-3 border">
+        <h5>Basic</h5>
+        <p>2 Days / 1 Night</p>
+        <p>₹5000</p>
+      </div>
+
+      <div class="col-md-3 bg-light p-3 border">
+        <h5>Standard</h5>
+        <p>3 Days / 2 Nights</p>
+        <p>₹8000</p>
+      </div>
+
+      <div class="col-md-3 bg-light p-3 border">
+        <h5>Premium</h5>
+        <p>5 Days / 4 Nights</p>
+        <p>₹12000</p>
+      </div>
+
+      <div class="col-md-3 bg-light p-3 border">
+        <h5>Luxury</h5>
+        <p>7 Days / 6 Nights</p>
+        <p>₹20000</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+<!-- MAIN CONTENT END -->
+
+<footer class="bg-dark text-white text-center p-3 mt-4">
+  © 2026 TravelNow
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+function showImages(place) {
+  const images = {
+    kerala: [
+      "https://www.cleartrip.com/collections/wp-content/uploads/2019/05/Athirappilly-Falls-495x330.jpg",
+      "https://www.cleartrip.com/collections/wp-content/uploads/2019/05/Alleppey-houseboat-439x330.jpg"
+    ],
+    goa: [
+      "https://relentlessroaming.com/wp-content/uploads/2025/08/Majorda-Beach-South-Goa-2048x1152.webp",
+      "https://goadarling.com/wp-content/uploads/2024/08/Goa-Nightlife.jpg"
+    ],
+    manali: [
+      "https://www.tourmyholiday.com/upload/blogimage/manali%20trekking%20package.jpg",
+      "https://captureatrip-cms-storage.s3.ap-south-1.amazonaws.com/The_Weather_of_Manali_in_Summer_591394b402.webp"
+    ]
+  };
+
+  let gallery = document.getElementById("gallery");
+  let html = "<h4>" + place.toUpperCase() + "</h4>";
+
+  images[place].forEach(img => {
+    html += `<img src="${img}">`;
+  });
+
+  gallery.innerHTML = html;
+}
+</script>
+
+</body>
+</html>

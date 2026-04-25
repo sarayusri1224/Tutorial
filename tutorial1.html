@@ -1,0 +1,1334 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="dark">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Interactive Tutorials</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --bg-dark: #0f1115;
+      --card-bg: #1a1d24;
+      --accent: #00d26a;
+      --accent-hover: #00e875;
+      --text-main: #f8f9fa;
+      --text-muted: #949ab1;
+      --border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Inter', sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg-dark);
+      overflow-x: hidden;
+    }
+
+    /* Background Canvas */
+    #bg-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -2;
+      pointer-events: none;
+    }
+
+    .bg-glow {
+      position: absolute;
+      top: -10%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      height: 80vh;
+      background: radial-gradient(ellipse at top, rgba(0, 210, 106, 0.15) 0%, transparent 60%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(15, 17, 21, 0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 1rem 0;
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 1.25rem;
+      color: #fff !important;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-brand i {
+      color: var(--accent);
+      font-size: 1.4rem;
+    }
+
+    .nav-link {
+      color: var(--text-muted) !important;
+      font-weight: 500;
+      font-size: 0.95rem;
+      margin: 0 10px;
+    }
+
+    .nav-link:hover {
+      color: #fff !important;
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #000;
+      font-weight: 600;
+      border-radius: 8px;
+      padding: 8px 24px;
+      border: none;
+      transition: 0.2s;
+    }
+
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 210, 106, 0.3);
+      color: #000;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 120px 20px 80px;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero h1 {
+      font-size: 4rem;
+      font-weight: 800;
+      letter-spacing: -1.5px;
+      margin-bottom: 24px;
+      line-height: 1.1;
+      color: #fff;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto 40px;
+    }
+
+    .tagline {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 8px 20px;
+      border-radius: 30px;
+      font-size: 0.9rem;
+      color: var(--accent);
+      margin-bottom: 30px;
+      font-weight: 500;
+    }
+
+    /* Grid & Sidebar */
+    .search-input {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+      padding: 12px 12px 12px 40px;
+      border-radius: 12px;
+      transition: all 0.3s ease;
+    }
+
+    .search-input:focus {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(0, 210, 106, 0.2);
+      color: white;
+      outline: none;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .sidebar-menu {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 15px 0;
+      max-height: calc(100vh - 150px);
+      overflow-y: auto;
+    }
+
+    .sidebar-menu::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .sidebar-menu::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 10px;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 20px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: all 0.2s;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .sidebar-link:hover,
+    .sidebar-link.active {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--accent);
+      border-left: 3px solid var(--accent);
+    }
+
+    .sidebar-link i {
+      width: 20px;
+      text-align: center;
+      font-size: 1.1rem;
+    }
+
+    .projects-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 24px;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(0, 210, 106, 0.4);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .card-img-placeholder {
+      height: 180px;
+      background: linear-gradient(135deg, #222630, #1a1d24);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      border-bottom: 1px solid var(--border-color);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card-img-placeholder::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(255, 255, 255, 0.03), transparent);
+    }
+
+    .card-content {
+      padding: 24px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card-title {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .card-desc {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+      line-height: 1.5;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+
+    .tag-html {
+      background: rgba(227, 79, 38, 0.15);
+      color: #E34F26;
+    }
+
+    .tag-css {
+      background: rgba(21, 114, 182, 0.15);
+      color: #1572B6;
+    }
+
+    .tag-js {
+      background: rgba(247, 223, 30, 0.15);
+      color: #F7DF1E;
+    }
+
+    .tag-boot {
+      background: rgba(121, 82, 179, 0.15);
+      color: #9c6fee;
+    }
+
+    .tag-app {
+      background: rgba(0, 210, 106, 0.15);
+      color: var(--accent);
+    }
+
+    .card-footer-custom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: auto;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .btn-outline-accent {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-outline-accent:hover {
+      background: var(--accent);
+      color: #000;
+    }
+
+    .stats {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Reading View */
+    #reading-view {
+      display: none;
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 120px 20px 80px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .btn-back {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 8px 16px;
+      font-size: 0.95rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      margin-bottom: 40px;
+      transition: 0.2s;
+      font-weight: 500;
+    }
+
+    .btn-back:hover {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .content-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 40px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+      text-align: left;
+    }
+
+    /* Tutorial Content Styles */
+    #content h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      color: #fff;
+    }
+
+    #content h4 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-top: 30px;
+      margin-bottom: 16px;
+    }
+
+    #content p {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+
+    #content pre {
+      background: #0d0f14;
+      border: 1px solid var(--border-color);
+      color: #a9b7c6;
+      padding: 20px;
+      border-radius: 12px;
+      overflow-x: auto;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    #content button {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    #content button:hover {
+      background: var(--accent-hover);
+      transform: translateY(-2px);
+    }
+
+    #content input,
+    #content select {
+      background: #0d0f14;
+      border: 1px solid var(--border-color);
+      color: #fff;
+      padding: 10px 15px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 15px;
+      display: block;
+    }
+
+    #content label {
+      display: block;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    #content table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 24px;
+    }
+
+    #content th,
+    #content td {
+      border: 1px solid var(--border-color);
+      padding: 12px;
+      text-align: left;
+    }
+
+    #content th {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    /* Interactive App frame */
+    #appFrame {
+      width: 100%;
+      height: 500px;
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      background: #fff;
+      margin-top: 20px;
+    }
+  </style>
+</head>
+
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div class="bg-glow"></div>
+
+  <!-- Landing Page View -->
+  <div id="landing-view">
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" href="#"><i class="fa-solid fa-laptop-code"></i> My Tutorials</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav mx-auto">
+            <li class="nav-item"><a class="nav-link" href="javascript:void(0)"
+                onclick="scrollToSection('HTML')">HTML</a></li>
+            <li class="nav-item"><a class="nav-link" href="javascript:void(0)" onclick="scrollToSection('CSS')">CSS</a>
+            </li>
+            <li class="nav-item"><a class="nav-link" href="javascript:void(0)"
+                onclick="scrollToSection('JS')">JavaScript</a></li>
+          </ul>
+          <div class="d-flex align-items-center gap-4">
+            <button class="btn-accent" onclick="loadContent('apps')">Interactive Projects</button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero">
+      <div class="tagline"><i class="fa-solid fa-rocket"></i> Welcome to My Learning Hub</div>
+      <h1>MERN STACK APPLICATION</h1>
+      <button class="btn-accent btn-lg"
+        onclick="document.getElementById('main-content-area').scrollIntoView({behavior: 'smooth'})">Start Learning <i
+          class="fa-solid fa-arrow-right ms-2"></i></button>
+    </section>
+
+    <!-- Content Area with Sidebar & Grid -->
+    <div class="container pb-5" id="main-content-area" style="max-width: 1300px;">
+      <div class="row">
+        <!-- Sidebar -->
+        <aside class="col-lg-3 col-md-4 mb-4">
+          <div class="sidebar sticky-top" style="top: 20px; z-index: 5;">
+            <div class="search-container mb-3 position-relative">
+              <i class="fa-solid fa-search position-absolute"
+                style="left: 15px; top: 13px; color: var(--text-muted)"></i>
+              <input type="text" id="searchInput" class="form-control search-input" placeholder="Search contents...">
+            </div>
+            <div class="sidebar-menu" id="sidebarMenu">
+              <!-- Sidebar links dynamically injected here -->
+            </div>
+          </div>
+        </aside>
+        <!-- Grid -->
+        <main class="col-lg-9 col-md-8">
+          <div class="projects-container" id="projects-grid">
+            <!-- Cards will be dynamically injected here -->
+          </div>
+        </main>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reading View -->
+  <div id="reading-view">
+    <button class="btn-back" onclick="hideReadingView()"><i class="fa-solid fa-arrow-left"></i> Back to
+      Projects</button>
+    <div class="content-card" id="content">
+      <!-- Content will be injected here -->
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    const projectData = [
+      { id: 'html-basics', title: 'HTML Basics', desc: 'Learn the fundamental structure of HTML.', tags: [{ name: 'HTML', class: 'tag-html' }], icon: 'fa-brands fa-html5', color: '#E34F26', completed: '12k' },
+      { id: 'html-forms', title: 'HTML Forms', desc: 'Collect user input efficiently with forms.', tags: [{ name: 'HTML', class: 'tag-html' }], icon: 'fa-solid fa-rectangle-list', color: '#E34F26', completed: '8k' },
+      { id: 'html-media', title: 'Media & Iframes', desc: 'Embed rich media into your pages.', tags: [{ name: 'HTML', class: 'tag-html' }], icon: 'fa-solid fa-photo-film', color: '#E34F26', completed: '5k' },
+      { id: 'html-semantic', title: 'Semantic Tags', desc: 'Improve accessibility and SEO.', tags: [{ name: 'HTML', class: 'tag-html' }], icon: 'fa-solid fa-universal-access', color: '#E34F26', completed: '7k' },
+      { id: 'css-selectors', title: 'CSS Selectors', desc: 'Find and style specific HTML elements.', tags: [{ name: 'CSS', class: 'tag-css' }], icon: 'fa-brands fa-css3-alt', color: '#1572B6', completed: '15k' },
+      { id: 'css-box', title: 'Box Model', desc: 'Understand margins, borders, and padding.', tags: [{ name: 'CSS', class: 'tag-css' }], icon: 'fa-solid fa-box-open', color: '#1572B6', completed: '11k' },
+      { id: 'css-flexbox', title: 'Flexbox Layout', desc: 'Master one-dimensional layouts.', tags: [{ name: 'CSS', class: 'tag-css' }], icon: 'fa-solid fa-bars', color: '#1572B6', completed: '22k' },
+      { id: 'css-grid', title: 'CSS Grid', desc: 'Create complex two-dimensional layouts.', tags: [{ name: 'CSS', class: 'tag-css' }], icon: 'fa-solid fa-border-all', color: '#1572B6', completed: '18k' },
+      { id: 'css-animations', title: 'Animations', desc: 'Bring elements to life with keyframes.', tags: [{ name: 'CSS', class: 'tag-css' }], icon: 'fa-solid fa-wand-magic-sparkles', color: '#1572B6', completed: '9k' },
+      { id: 'js-dom', title: 'DOM Manipulation', desc: 'Interact with HTML via JavaScript.', tags: [{ name: 'JS', class: 'tag-js' }], icon: 'fa-brands fa-js', color: '#F7DF1E', completed: '25k' },
+      { id: 'js-arrays', title: 'Array Methods', desc: 'Functional map, filter, and reduce.', tags: [{ name: 'JS', class: 'tag-js' }], icon: 'fa-solid fa-layer-group', color: '#F7DF1E', completed: '14k' },
+      { id: 'js-events', title: 'Event Listeners', desc: 'Handle user clicks and interactions.', tags: [{ name: 'JS', class: 'tag-js' }], icon: 'fa-solid fa-computer-mouse', color: '#F7DF1E', completed: '19k' },
+      { id: 'js-async', title: 'Async & Fetch API', desc: 'Handle asynchronous server requests.', tags: [{ name: 'JS', class: 'tag-js' }], icon: 'fa-solid fa-network-wired', color: '#F7DF1E', completed: '16k' },
+      { id: 'boot-accordion', title: 'Bootstrap Accordion', desc: 'Toggle visibility of content blocks.', tags: [{ name: 'Bootstrap', class: 'tag-boot' }], icon: 'fa-brands fa-bootstrap', color: '#7952B3', completed: '6k' },
+      { id: 'boot-carousel', title: 'Bootstrap Carousel', desc: 'A slideshow component for images.', tags: [{ name: 'Bootstrap', class: 'tag-boot' }], icon: 'fa-solid fa-images', color: '#7952B3', completed: '8k' },
+      { id: 'boot-grid', title: 'Bootstrap Grid System', desc: 'Use rows and columns to layout.', tags: [{ name: 'Bootstrap', class: 'tag-boot' }], icon: 'fa-solid fa-border-all', color: '#7952B3', completed: '9k' },
+      { id: 'boot-alert', title: 'Bootstrap Alerts', desc: 'Provide contextual feedback.', tags: [{ name: 'Bootstrap', class: 'tag-boot' }], icon: 'fa-solid fa-circle-exclamation', color: '#7952B3', completed: '5k' },
+      { id: 'apps', title: 'Interactive Apps', desc: 'A collection of mini JS applications.', tags: [{ name: 'Apps', class: 'tag-app' }, { name: 'JS', class: 'tag-js' }], icon: 'fa-solid fa-gamepad', color: '#00d26a', completed: '10k' }
+    ];
+
+    function renderGrid() {
+      const gridWrapper = document.getElementById('projects-grid');
+      const categories = ['HTML', 'CSS', 'JS', 'Bootstrap', 'Apps'];
+      let html = '';
+
+      categories.forEach(cat => {
+        const catProjects = projectData.filter(p => p.tags.some(t => t.name === cat));
+        if (catProjects.length > 0) {
+          html += `<h3 id="section-${cat}" class="mb-4 ${html === '' ? '' : 'mt-5'}" style="color: #fff; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">${cat === 'JS' ? 'JavaScript' : cat}</h3>`;
+          html += `<div class="projects-container mb-5">`;
+          catProjects.forEach(p => {
+            let tagsHtml = p.tags.map(t => `<span class="tag ${t.class}">${t.name}</span>`).join('');
+            html += `
+              <div class="project-card" data-title="${p.title.toLowerCase()}" data-desc="${p.desc.toLowerCase()}" data-tags="${p.tags.map(t => t.name.toLowerCase()).join(',')}">
+                <div class="card-img-placeholder" style="color: ${p.color};"><i class="${p.icon}"></i></div>
+                <div class="card-content">
+                  <div class="card-title">${p.title}</div>
+                  <div class="card-desc">${p.desc}</div>
+                  <div class="card-tags">${tagsHtml}</div>
+                  <div class="card-footer-custom">
+                    <button class="btn-outline-accent" onclick="loadContent('${p.id}')">Go to project <i class="fa-solid fa-arrow-right ms-1"></i></button>
+                    <div class="stats"><i class="fa-solid fa-user-group"></i> ${p.completed}</div>
+                  </div>
+                </div>
+              </div>
+            `;
+          });
+          html += `</div>`;
+        }
+      });
+      gridWrapper.classList.remove('projects-container');
+      gridWrapper.innerHTML = html;
+    }
+
+    function renderSidebar() {
+      const sidebarMenu = document.getElementById('sidebarMenu');
+      let html = '';
+      projectData.forEach(p => {
+        html += `
+      <a href="javascript:void(0)" class="sidebar-link" data-id="${p.id}" onclick="loadContent('${p.id}')">
+        <i class="${p.icon}" style="color: ${p.color};"></i>
+        <span>${p.title}</span>
+      </a>
+    `;
+      });
+      sidebarMenu.innerHTML = html;
+    }
+
+    function initSearch() {
+      document.getElementById('searchInput').addEventListener('input', function (e) {
+        const term = e.target.value.toLowerCase();
+
+        // Filter sidebar
+        const links = document.querySelectorAll('.sidebar-link');
+        links.forEach(link => {
+          const text = link.innerText.toLowerCase();
+          if (text.includes(term)) {
+            link.style.display = 'flex';
+          } else {
+            link.style.display = 'none';
+          }
+        });
+
+        // Filter grid sections
+        const containers = document.querySelectorAll('.projects-container');
+        containers.forEach(container => {
+          let hasVisible = false;
+          const cards = container.querySelectorAll('.project-card');
+          cards.forEach(card => {
+            const title = card.getAttribute('data-title');
+            const desc = card.getAttribute('data-desc');
+            const tags = card.getAttribute('data-tags');
+            if (title.includes(term) || desc.includes(term) || tags.includes(term)) {
+              card.style.display = 'flex';
+              hasVisible = true;
+            } else {
+              card.style.display = 'none';
+            }
+          });
+          const header = container.previousElementSibling;
+          if (header && header.tagName === 'H3') {
+            header.style.display = hasVisible ? 'block' : 'none';
+          }
+          container.style.display = hasVisible ? 'grid' : 'none';
+        });
+      });
+    }
+
+    function scrollToSection(cat) {
+      const landingView = document.getElementById('landing-view');
+      if (landingView.style.display === 'none') {
+        hideReadingView();
+      }
+      setTimeout(() => {
+        const el = document.getElementById('section-' + cat);
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - 100;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }, 50);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderGrid();
+      renderSidebar();
+      initSearch();
+    });
+
+    function showReadingView() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('landing-view').style.display = 'none';
+      document.getElementById('reading-view').style.display = 'block';
+    }
+
+    function hideReadingView() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('reading-view').style.display = 'none';
+      document.getElementById('landing-view').style.display = 'block';
+    }
+
+    function loadContent(topic) {
+      const c = document.getElementById("content");
+
+      const data = {
+
+        // HTML
+        "html-basics": `
+<h2>HTML Basics</h2>
+
+<h4>1. Basic Structure</h4>
+<pre>
+&lt;!DOCTYPE html&gt;
+&lt;html&gt;
+&lt;head&gt;
+  &lt;title&gt;My Page&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  Hello World
+&lt;/body&gt;
+&lt;/html&gt;
+</pre>
+
+<h4>2. Text Tags</h4>
+<pre>
+&lt;h1&gt;Heading&lt;/h1&gt;
+&lt;p&gt;Paragraph&lt;/p&gt;
+&lt;b&gt;Bold&lt;/b&gt;
+&lt;i&gt;Italic&lt;/i&gt;
+</pre>
+
+<h4>3. Links & Images</h4>
+<pre>
+&lt;a href="https://google.com"&gt;Go to Google&lt;/a&gt;
+&lt;img src="image.jpg" width="100"&gt;
+</pre>
+
+<h4>4. Lists</h4>
+<pre>
+&lt;ul&gt;
+  &lt;li&gt;Item 1&lt;/li&gt;
+  &lt;li&gt;Item 2&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;ol&gt;
+  &lt;li&gt;First&lt;/li&gt;
+  &lt;li&gt;Second&lt;/li&gt;
+&lt;/ol&gt;
+</pre>
+
+<h4>5. Tables</h4>
+<pre>
+&lt;table border="1"&gt;
+  &lt;tr&gt;
+    &lt;th&gt;Name&lt;/th&gt;
+    &lt;th&gt;Age&lt;/th&gt;
+  &lt;/tr&gt;
+  &lt;tr&gt;
+    &lt;td&gt;Sarayu&lt;/td&gt;
+    &lt;td&gt;20&lt;/td&gt;
+  &lt;/tr&gt;
+&lt;/table&gt;
+</pre>
+
+<h4>6. Buttons</h4>
+<button onclick="alert('Hello!')">Click Me</button>
+
+`,
+
+        "html-forms": `
+<h2>HTML Forms</h2>
+<p>Forms are used to collect user input.</p>
+<pre>
+&lt;form action="/submit" method="POST"&gt;
+  &lt;!-- Text Input --&gt;
+  &lt;label for="username"&gt;Username:&lt;/label&gt;
+  &lt;input type="text" id="username" name="username" required&gt;
+  
+  &lt;!-- Password Input --&gt;
+  &lt;label for="pwd"&gt;Password:&lt;/label&gt;
+  &lt;input type="password" id="pwd" name="pwd"&gt;
+  
+  &lt;!-- Radio Buttons --&gt;
+  &lt;p&gt;Gender:&lt;/p&gt;
+  &lt;input type="radio" id="male" name="gender" value="male"&gt;
+  &lt;label for="male"&gt;Male&lt;/label&gt;
+  &lt;input type="radio" id="female" name="gender" value="female"&gt;
+  &lt;label for="female"&gt;Female&lt;/label&gt;
+  
+  &lt;!-- Checkbox --&gt;
+  &lt;input type="checkbox" id="subscribe" name="subscribe"&gt;
+  &lt;label for="subscribe"&gt;Subscribe to newsletter&lt;/label&gt;
+  
+  &lt;!-- Dropdown --&gt;
+  &lt;label for="cars"&gt;Choose a car:&lt;/label&gt;
+  &lt;select id="cars" name="cars"&gt;
+    &lt;option value="volvo"&gt;Volvo&lt;/option&gt;
+    &lt;option value="saab"&gt;Saab&lt;/option&gt;
+  &lt;/select&gt;
+  
+  &lt;!-- Submit Button --&gt;
+  &lt;input type="submit" value="Register"&gt;
+&lt;/form&gt;
+</pre>
+`,
+
+        "html-media": `
+<h2>Media & Iframes</h2>
+<p>Embed rich media like images, audio, video, and other web pages into your HTML.</p>
+<h4>1. Audio & Video</h4>
+<pre>
+&lt;audio controls&gt;
+  &lt;source src="audio.mp3" type="audio/mpeg"&gt;
+&lt;/audio&gt;
+
+&lt;video width="320" height="240" controls&gt;
+  &lt;source src="movie.mp4" type="video/mp4"&gt;
+&lt;/video&gt;
+</pre>
+<h4>2. Iframe</h4>
+<pre>
+&lt;iframe src="https://example.com" width="100%" height="300"&gt;&lt;/iframe&gt;
+</pre>
+`,
+
+        "html-semantic": `
+<h2>Semantic HTML5</h2>
+<p>Semantic tags describe their meaning to both the browser and the developer, improving accessibility and SEO.</p>
+<pre>
+&lt;header&gt;
+  &lt;nav&gt;
+    &lt;ul&gt;
+      &lt;li&gt;Home&lt;/li&gt;
+      &lt;li&gt;About&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;
+
+&lt;main&gt;
+  &lt;article&gt;
+    &lt;h2&gt;Blog Post&lt;/h2&gt;
+    &lt;p&gt;Content goes here...&lt;/p&gt;
+  &lt;/article&gt;
+&lt;/main&gt;
+
+&lt;footer&gt;
+  &lt;p&gt;Copyright 2026&lt;/p&gt;
+&lt;/footer&gt;
+</pre>
+`,
+
+        // CSS
+        "css-selectors": `
+<h2>CSS Selectors</h2>
+<p>Selectors are used to "find" (or select) the HTML elements you want to style.</p>
+<h4>1. Basic Selectors</h4>
+<pre>
+* { margin: 0; }            /* Universal selector */
+p { color: red; }           /* Element selector */
+.highlight { color: blue; } /* Class selector */
+#header { color: green; }   /* ID selector */
+</pre>
+
+<h4>2. Combinator Selectors</h4>
+<pre>
+div p { color: gray; }      /* Descendant selector (all &lt;p&gt; inside &lt;div&gt;) */
+div &gt; p { color: black; }   /* Child selector (direct &lt;p&gt; children of &lt;div&gt;) */
+div + p { margin-top: 10px; } /* Adjacent sibling selector */
+div ~ p { color: purple; }  /* General sibling selector */
+</pre>
+
+<h4>3. Pseudo-classes and Pseudo-elements</h4>
+<pre>
+a:hover { color: orange; }    /* Hover state */
+input:focus { border: 2px solid blue; } /* Focus state */
+li:nth-child(even) { background: #eee; } /* Select even children */
+p::first-line { font-weight: bold; } /* First line of a paragraph */
+</pre>
+`,
+
+        "css-box": `
+<h2>Box Model</h2>
+<pre>
+margin | border | padding | content
+</pre>
+`,
+
+        "css-flexbox": `
+<h2>CSS Flexbox</h2>
+<p>Flexbox is a one-dimensional layout method for arranging items in rows or columns.</p>
+<pre>
+.container {
+  display: flex;
+  justify-content: center; /* Aligns horizontally */
+  align-items: center;     /* Aligns vertically */
+  flex-direction: row;     /* Or column */
+  gap: 20px;               /* Space between items */
+}
+
+.item {
+  flex: 1;                 /* Grow to fill space */
+}
+</pre>
+<div style="display:flex; gap:10px; margin-top:20px;">
+  <div style="flex:1; background:var(--accent); color:white; padding:10px; text-align:center; border-radius:5px;">Flex 1</div>
+  <div style="flex:2; background:#8892b0; color:white; padding:10px; text-align:center; border-radius:5px;">Flex 2 (Wider)</div>
+  <div style="flex:1; background:var(--accent); color:white; padding:10px; text-align:center; border-radius:5px;">Flex 1</div>
+</div>
+`,
+
+        "css-grid": `
+<h2>CSS Grid</h2>
+<p>CSS Grid is a powerful two-dimensional layout system.</p>
+<pre>
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 equal columns */
+  grid-gap: 15px;
+}
+.grid-item {
+  grid-column: span 2; /* Takes up 2 columns of space */
+}
+</pre>
+<div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:10px; margin-top:20px;">
+  <div style="background:var(--accent); color:white; padding:10px; text-align:center; border-radius:5px;">Item 1</div>
+  <div style="background:var(--accent); color:white; padding:10px; text-align:center; border-radius:5px;">Item 2</div>
+  <div style="background:var(--accent); color:white; padding:10px; text-align:center; border-radius:5px;">Item 3</div>
+  <div style="grid-column:span 3; background:#8892b0; color:white; padding:10px; text-align:center; border-radius:5px;">Item 4 (Spans 3)</div>
+</div>
+`,
+
+        "css-animations": `
+<h2>CSS Animations & Transitions</h2>
+<p>Bring your elements to life with smooth state changes and keyframes.</p>
+<pre>
+/* Transition (Hover Effect) */
+.button {
+  background: blue;
+  transition: transform 0.3s ease, background 0.3s;
+}
+.button:hover {
+  transform: scale(1.1);
+  background: darkblue;
+}
+
+/* Keyframe Animation */
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-20px); }
+}
+.bouncing-box {
+  animation: bounce 2s infinite ease-in-out;
+}
+</pre>
+`,
+
+        // JS
+        "js-onclick": `
+<h2>onclick</h2>
+<button onclick="alert('Clicked!')">Click</button>
+`,
+
+        "js-inner": `
+<h2>innerHTML</h2>
+<p id="demo"></p>
+<button onclick="demo.innerHTML='<b>Hello</b>'">Show</button>
+`,
+
+        "js-dom": `
+<h2>DOM</h2>
+<pre>document.getElementById()</pre>
+`,
+
+        "js-var": `
+<h2>var vs let vs const</h2>
+<pre>
+var → function
+let → block
+const → fixed
+</pre>
+`,
+
+        "js-popup": `
+<h2>prompt & confirm</h2>
+<button onclick="alert(prompt('Enter'))">Prompt</button>
+`,
+
+        "js-hoist": `
+<h2>Hoisting</h2>
+<pre>
+var x;
+console.log(x);
+</pre>
+`,
+
+        "js-arrays": `
+<h2>Array Methods</h2>
+<p>Modern JavaScript provides powerful functional methods for array manipulation.</p>
+<pre>
+const numbers = [1, 2, 3, 4, 5];
+
+// Map: Transform elements
+const doubled = numbers.map(num => num * 2);
+// [2, 4, 6, 8, 10]
+
+// Filter: Keep elements that pass a test
+const evens = numbers.filter(num => num % 2 === 0);
+// [2, 4]
+
+// Reduce: Accumulate into a single value
+const sum = numbers.reduce((total, num) => total + num, 0);
+// 15
+</pre>
+`,
+
+        "js-events": `
+<h2>Event Listeners</h2>
+<p>The modern way to handle user interaction.</p>
+<pre>
+const btn = document.querySelector('#myBtn');
+
+// Add listener
+btn.addEventListener('click', function(event) {
+  console.log('Button clicked!', event.target);
+});
+
+// Mouse tracking example
+document.addEventListener('mousemove', (e) => {
+  console.log('X:', e.clientX, 'Y:', e.clientY);
+});
+</pre>
+`,
+
+        "js-async": `
+<h2>Async JS & Fetch API</h2>
+<p>Handle asynchronous operations like fetching data from a server.</p>
+<pre>
+// Using Promises (Fetch API)
+fetch('https://jsonplaceholder.typicode.com/users/1')
+  .then(response => response.json())
+  .then(data => console.log(data.name))
+  .catch(error => console.error(error));
+
+// Using Async/Await (Modern Syntax)
+async function getUser() {
+  try {
+    const res = await fetch('https://api.example.com/user');
+    const data = await res.json();
+    console.log(data);
+  } catch (err) {
+    console.error("Failed to fetch!", err);
+  }
+}
+</pre>
+`,
+
+        // Bootstrap
+        "boot-accordion": `
+<h2>Bootstrap Accordion</h2>
+<p>An interactive component for toggling visibility of content blocks. Try out the functional elements below!</p>
+
+<div class="accordion shadow-sm" id="demoAcc">
+  <div class="accordion-item border-0">
+    <h2 class="accordion-header">
+      <button class="accordion-button bg-light fw-bold" data-bs-toggle="collapse" data-bs-target="#a1">
+        1. Try an Interactive Alert
+      </button>
+    </h2>
+    <div id="a1" class="accordion-collapse collapse show" data-bs-parent="#demoAcc">
+      <div class="accordion-body text-secondary">
+        <p>You can place functional elements inside an accordion body. Click the button below:</p>
+        <button class="btn btn-primary" onclick="alert('Hello! This is a functional button inside an accordion.')">Click Me!</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item border-0 mt-2">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed bg-light fw-bold" data-bs-toggle="collapse" data-bs-target="#a2">
+        2. View Accordion Code Snippet
+      </button>
+    </h2>
+    <div id="a2" class="accordion-collapse collapse" data-bs-parent="#demoAcc">
+      <div class="accordion-body text-secondary">
+        <p>Here is how you structure a simple Bootstrap accordion item:</p>
+<pre>
+&lt;div class="accordion-item"&gt;
+  &lt;h2 class="accordion-header"&gt;
+    &lt;button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#myId"&gt;
+      Title
+    &lt;/button&gt;
+  &lt;/h2&gt;
+  &lt;div id="myId" class="accordion-collapse collapse"&gt;
+    &lt;div class="accordion-body"&gt;Content here&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</pre>
+      </div>
+    </div>
+  </div>
+
+  <div class="accordion-item border-0 mt-2">
+    <h2 class="accordion-header">
+      <button class="accordion-button collapsed bg-light fw-bold" data-bs-toggle="collapse" data-bs-target="#a3">
+        3. Other Embedded Components
+      </button>
+    </h2>
+    <div id="a3" class="accordion-collapse collapse" data-bs-parent="#demoAcc">
+      <div class="accordion-body text-secondary">
+        <p>Accordions can hold grids, progress bars, and badges:</p>
+        <div class="progress mb-3">
+          <div class="progress-bar progress-bar-striped progress-bar-animated bg-success" role="progressbar" style="width: 75%">75%</div>
+        </div>
+        <h5>
+          <span class="badge bg-secondary">New Badge</span>
+          <span class="badge bg-danger">Alert</span>
+          <span class="badge bg-info text-dark">Info</span>
+        </h5>
+      </div>
+    </div>
+  </div>
+</div>
+`,
+
+        "boot-card": `
+<h2>Bootstrap Card</h2>
+
+<div class="card" style="width: 18rem;">
+  <img src="https://via.placeholder.com/300" class="card-img-top">
+  <div class="card-body">
+    <h5 class="card-title">Learning Card</h5>
+    <p class="card-text">Cards are flexible containers used to display content.</p>
+    <button class="btn btn-primary">Read More</button>
+  </div>
+</div>
+`,
+
+        "boot-carousel": `
+<h2>Bootstrap Carousel</h2>
+
+<div id="demoCarousel" class="carousel slide" data-bs-ride="carousel" data-bs-interval="2500">
+
+  <!-- Indicators -->
+  <div class="carousel-indicators">
+    <button type="button" data-bs-target="#demoCarousel" data-bs-slide-to="0" class="active"></button>
+    <button type="button" data-bs-target="#demoCarousel" data-bs-slide-to="1"></button>
+    <button type="button" data-bs-target="#demoCarousel" data-bs-slide-to="2"></button>
+  </div>
+
+  <!-- Slides -->
+  <div class="carousel-inner">
+
+    <div class="carousel-item active">
+      <img src="data:image/png;base64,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" class="d-block w-100">
+      <div class="carousel-caption">
+        <h5>Learn HTML</h5>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcyVQhTERdq5cd_nrUZZOi8DbPZocOl7mzwQ&s" class="d-block w-100">
+      <div class="carousel-caption">
+        <h5>Learn CSS</h5>
+      </div>
+    </div>
+
+    <div class="carousel-item">
+      <img src="https://via.placeholder.com/800x300/3f6fff/fff?text=JavaScript" class="d-block w-100">
+      <div class="carousel-caption">
+        <h5>Learn JavaScript</h5>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Controls -->
+  <button class="carousel-control-prev" type="button" data-bs-target="#demoCarousel" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon"></span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#demoCarousel" data-bs-slide="next">
+    <span class="carousel-control-next-icon"></span>
+  </button>
+
+</div>
+`,
+
+        "boot-alert": `
+<h2>Bootstrap Alerts</h2>
+
+<div class="alert alert-success">Success! This is a success alert.</div>
+<div class="alert alert-danger">Error! Something went wrong.</div>
+<div class="alert alert-warning">Warning! Check this out.</div>
+<div class="alert alert-info">Info! This is informational.</div>
+`,
+
+        "boot-grid": `
+<h2>Bootstrap Grid System</h2>
+
+<div class="container">
+  <div class="row">
+    <div class="col-md-4 bg-primary text-white p-3">Column 1</div>
+    <div class="col-md-4 bg-success text-white p-3">Column 2</div>
+    <div class="col-md-4 bg-danger text-white p-3">Column 3</div>
+  </div>
+</div>
+
+<p>The grid system uses rows and columns to create responsive layouts.</p>
+`,
+        // APPLICATIONS
+        "apps": `
+<h2>My Applications</h2>
+
+<button onclick="loadApp('livedom.html')">DOM Playground</button>
+<button onclick="loadApp('birthday.html')">Birthday Game</button>
+<button onclick="loadApp('game.html')">Guess Game</button>
+<button onclick="loadApp('calculator.html')">Calculator</button>
+<button onclick="loadApp('Tourism.html')">Tourism</button>
+
+<hr>
+
+<iframe id="appFrame" style="width:100%; height:500px; border:1px solid #ccc;"></iframe>
+`
+      };
+
+      c.innerHTML = data[topic] || '<h2>Topic not found</h2>';
+      showReadingView();
+    }
+
+    function loadApp(file) {
+      document.getElementById("appFrame").src = file;
+    }
+
+    // Interactive Canvas Background
+    const canvas = document.getElementById('bg-canvas');
+    const ctx = canvas.getContext('2d');
+    let width, height;
+    let particles = [];
+    let mouse = { x: null, y: null, radius: 150 };
+
+    window.addEventListener('mousemove', (e) => {
+      mouse.x = e.x;
+      mouse.y = e.y;
+    });
+
+    window.addEventListener('mouseout', () => {
+      mouse.x = undefined;
+      mouse.y = undefined;
+    });
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * width;
+        this.y = Math.random() * height;
+        this.size = Math.random() * 3 + 1;
+        this.speedX = Math.random() * 1.5 - 0.75;
+        this.speedY = Math.random() * 1.5 - 0.75;
+        this.color = `rgba(0, 210, 106, ${Math.random() * 0.3 + 0.1})`;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x > width || this.x < 0) this.speedX *= -1;
+        if (this.y > height || this.y < 0) this.speedY *= -1;
+
+        if (mouse.x !== undefined && mouse.y !== undefined) {
+          let dx = mouse.x - this.x;
+          let dy = mouse.y - this.y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < mouse.radius) {
+            const forceDirectionX = dx / distance;
+            const forceDirectionY = dy / distance;
+            const force = (mouse.radius - distance) / mouse.radius;
+            const directionX = forceDirectionX * force * 3;
+            const directionY = forceDirectionY * force * 3;
+
+            this.x -= directionX;
+            this.y -= directionY;
+          }
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      particles = [];
+      let numberOfParticles = (width * height) / 10000;
+      for (let i = 0; i < numberOfParticles; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i; j < particles.length; j++) {
+          let dx = particles[i].x - particles[j].x;
+          let dy = particles[i].y - particles[j].y;
+          let distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 120) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(0, 210, 106, ${0.15 - distance / 800})`;
+            ctx.lineWidth = 1;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+  </script>
+</body>
+
+</html>

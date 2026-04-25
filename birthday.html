@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Guessing Game</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: #f4f4f4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+    }
+
+    .box {
+        background: white;
+        padding: 25px;
+        border-radius: 12px;
+        width: 320px;
+        text-align: center;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+
+    input {
+        width: 90%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        font-size: 15px;
+    }
+
+    button {
+        padding: 10px 20px;
+        margin-top: 10px;
+        border: none;
+        border-radius: 8px;
+        background: #4CAF50;
+        color: white;
+        cursor: pointer;
+        font-weight: bold;
+    }
+
+    button:hover {
+        background: #45a049;
+    }
+
+    #result {
+        margin-top: 15px;
+        font-weight: bold;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h2>🎂 Guess My Birthday</h2>
+
+    <input type="number" id="date" placeholder="Date (1–31)">
+    <input type="text" id="month" placeholder="Month (e.g. August)">
+    <input type="number" id="year" placeholder="Year (e.g. 2004)">
+
+    <button onclick="checkGuess()">Guess</button>
+
+    <div id="result"></div>
+</div>
+
+<script>
+    const BIRTHDAY = {
+        date: 12,
+        month: "august",
+        year: 2004
+    };
+
+    function checkGuess() {
+        let date = parseInt(document.getElementById("date").value);
+        let month = document.getElementById("month").value.toLowerCase().trim();
+        let year = parseInt(document.getElementById("year").value);
+        let result = document.getElementById("result");
+
+        // Validation
+        if (!date || !month || !year) {
+            result.innerText = "Please fill all fields!";
+            result.style.color = "red";
+            return;
+        }
+
+        if (date < 1 || date > 31) {
+            result.innerText = "Date must be between 1 and 31.";
+            result.style.color = "red";
+            return;
+        }
+
+        // Correct Guess
+        if (
+            date === BIRTHDAY.date &&
+            month === BIRTHDAY.month &&
+            year === BIRTHDAY.year
+        ) {
+            result.innerText = "🎉 Correct! You guessed the birthday!";
+            result.style.color = "green";
+            return;
+        }
+
+        let hints = [];
+
+        // Date
+        if (date === BIRTHDAY.date) {
+            hints.push("Date correct ✅");
+        } else if (Math.abs(date - BIRTHDAY.date) <= 2) {
+            hints.push("Date close 🔥");
+        } else {
+            hints.push("Date wrong ❌");
+        }
+
+        // Month
+        if (month === BIRTHDAY.month) {
+            hints.push("Month correct ✅");
+        } else {
+            hints.push("Month wrong ❌");
+        }
+
+        // Year
+        if (year === BIRTHDAY.year) {
+            hints.push("Year correct ✅");
+        } else if (Math.abs(year - BIRTHDAY.year) <= 2) {
+            hints.push("Year close 👀");
+        } else {
+            hints.push("Year wrong ❌");
+        }
+
+        result.innerText = hints.join(" | ");
+        result.style.color = "#333";
+    }
+</script>
+
+</body>
+</html>

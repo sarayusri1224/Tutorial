@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Custom DOM Playground</title>
+
+    <!-- html2canvas CDN -->
+    <script src="https://html2canvas.hertzen.com/dist/html2canvas.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            text-align: center;
+            margin-top: 40px;
+            background: #f0f2f5;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        .controls {
+            margin: 20px;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 8px;
+            font-size: 16px;
+            border-radius: 6px;
+            border: 1px solid #ccc;
+        }
+
+        #output {
+            margin: 30px auto;
+            width: 60%;
+            min-height: 80px;
+            padding: 20px;
+            font-size: 28px;
+            color: black;
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🎨 Custom Live DOM Playground</h2>
+
+    <div class="controls">
+        <input type="text" id="textInput" value="Type here..." oninput="updateAll()">
+
+        <br>
+
+        <label>Text Color:</label>
+        <input type="color" id="textColor" value="#000000" onchange="updateAll()">
+
+        <label>Background:</label>
+        <input type="color" id="bgColor" value="#ffffff" onchange="updateAll()">
+
+        <br>
+
+        <label>Font Size:</label>
+        <input type="range" id="fontSize" min="16" max="60" value="28" oninput="updateAll()">
+
+        <br>
+
+        <label>Font Style:</label>
+        <select id="fontFamily" onchange="updateAll()">
+            <option value="Arial">Arial</option>
+            <option value="Georgia">Georgia</option>
+            <option value="Courier New">Courier</option>
+            <option value="Verdana">Verdana</option>
+            <option value="Times New Roman">Times New Roman</option>
+            <option value="Comic Sans MS">Comic Sans</option>
+        </select>
+
+        <br>
+
+        <button onclick="toggleBold()">Bold</button>
+        <button onclick="toggleItalic()">Italic</button>
+
+        <br><br>
+
+        <!-- NEW BUTTONS -->
+        <button onclick="shareWhatsApp()">📤 Share WhatsApp</button>
+        <button onclick="downloadImage()">⬇ Download Image</button>
+    </div>
+
+    <div id="output">Type here...</div>
+
+    <script>
+        let isBold = false;
+        let isItalic = false;
+
+        function updateAll() {
+            let output = document.getElementById("output");
+
+            output.innerHTML = document.getElementById("textInput").value;
+            output.style.color = document.getElementById("textColor").value;
+            output.style.backgroundColor = document.getElementById("bgColor").value;
+            output.style.fontSize = document.getElementById("fontSize").value + "px";
+            output.style.fontFamily = document.getElementById("fontFamily").value;
+        }
+
+        function toggleBold() {
+            isBold = !isBold;
+            document.getElementById("output").style.fontWeight =
+                isBold ? "bold" : "normal";
+        }
+
+        function toggleItalic() {
+            isItalic = !isItalic;
+            document.getElementById("output").style.fontStyle =
+                isItalic ? "italic" : "normal";
+        }
+
+        // ✅ WhatsApp Share
+        function shareWhatsApp() {
+            let text = document.getElementById("textInput").value;
+            let url = "https://wa.me/?text=" + encodeURIComponent(text);
+            window.open(url, "_blank");
+        }
+
+        // ✅ Download as Image
+        function downloadImage() {
+            let output = document.getElementById("output");
+
+            html2canvas(output).then(canvas => {
+                let link = document.createElement("a");
+                link.download = "my-design.png";
+                link.href = canvas.toDataURL();
+                link.click();
+            });
+        } 
+    </script>
+
+</body>
+</html>
